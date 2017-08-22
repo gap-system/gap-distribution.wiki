@@ -1,6 +1,7 @@
 # Preparations for the release
 
 * Evaluate weekly and nightly tests
+* Check for any outstanding issues under the GitHub milestone for the coming release
 * Write overview for the Changes manual
 
 # Evaluating release candidate
@@ -13,4 +14,5 @@
 * Publish files
 * Update the website
 * Announce the release
+* Create a GitHub milestone for the next release (if not yet)
  
