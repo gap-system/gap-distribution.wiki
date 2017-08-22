@@ -45,14 +45,73 @@ Minimal requirements for the test suite to pass:
 
 # Evaluating release candidate
 
-* Evaluate weekly and nightly tests
-* Download and install yourself
-* Try manually on Windows
-* Prepare and test Windows installer
+## Evaluate weekly and nightly tests
+
+Evaluate weekly and nightly Jenkins CI tests (the following links are accessible only within University of St Andrews network).
+
+* For the minor release: https://gap-ci.cs.st-andrews.ac.uk/job/GAP-minor-release/ and its downstream projects
+
+* For the major release: https://gap-ci.cs.st-andrews.ac.uk/job/GAP-major-release/ and its downstream projects
+
+Minimal requirements for the test suite to pass are the same as described above.
+
+## Download release candidate and install yourself
+
+* Install the core system and build packages with `bin/BuildPackages.sh`
+
+* Run some tests from the GAP test suite (at least `testinstall`, which does take much time).
+
+* Start GAP and try some features of the user interface which are not observable in batch computations (e.g. Tab completion, using command line history, using the help system, using Browse package, using browser as a help viewer).
+
+* Try `LoadAllPackages();` and check that it does not go into a break loop (you may need to load GAP with `-r` option).
+
+## Windows checks
+
+For each of the batch files gap.bat, gapcmd.bat, gaprxvt.bat do:
+
+* check that copying and pasting works;
+* check that the readline functionality works (e.g. multiline commands, Ctrl-_ for undoing);
+* check that scrolling the command line history works;
+* run testinstall.g
+* try that LoadAllPackages() works
+* run memory-demanding test and check that the memory GAP occupies grows up to a reasonable size
+* check GAPInfo.UserGapRoot;
+* check WriteGapIniFile();
+* check user preferences (e.g. UseColorPrompt);
+* is ARCH_IS_WINDOWS properly recognized?
+* does TmpNameAllArchs() produce a valid tmp file name?
+* does `DirectoryTemporary()' create a valid tmp directory? Is it deleted properly when GAP exits?
+* Does `DirectoryHome()' and `DirectoryDesktop()' return the proper folders? (This has languages hard coded)
+* Does Exec work? (Uses cmd.exe to run external binaries)?
+* test that the help system works '''twice''': with and without Browse package
+** with Pager
+** with SetHelpViewer("browser");
+
+Additionally:
+* check that packages with compiled kernel modules work (Browse, cvec, edim, io, orb) 
+* check that text files are converted to have appropriate line endings;
+* test MathJax support in HTML manuals;
+
+## Prepare and test Windows installer
+
 
 # Publishing release
-* Publish files
-* Update the website
-* Announce the release
+
+## Publish archives
+
+## Update the website
+
+## Announce the release
+
+* GAP Forum
+
+* Twitter
+
+## Post-release actions
+
+* tag corresponding revision in the repository for the core GAP system
+
 * Create a GitHub milestone for the next release (if not yet)
- 
+
+* Increment version numbers in 
+  
