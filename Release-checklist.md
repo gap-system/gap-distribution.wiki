@@ -24,8 +24,8 @@ Minimal requirements for the test suite to pass:
 * no diffs in `testmanuals` with default packages loaded (checked automatically) and no break loops or crashes in other two variants of the test (checked manually)
 * no errors and warnings when GAP is loaded (checked manually)
 * `testpackagesload` should be able to load all packages in all 4 configurations (checked automatically)
-* most of the packages should be loadable in `testpackagesload` test (checked manually using the summary at the end of the test log file; requires action in case of regressions)
-* no critical regressions in package tests in `testpackages` (checked manually)
+* most of the packages should be loadable in `testpackagesload` test (checked manually using the summary at the end of the test log file; requires action in case of essential regressions)
+* no critical regressions in package tests in `testpackages` (checked manually using the summary at the end of the test log file (which then can be copied to https://github.com/gap-system/gap/wiki/Status-of-standard-tests-in-GAP-packages); requires action in case of essential regressions)
 
 
 ## Is there anything else to be released?
