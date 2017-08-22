@@ -25,7 +25,7 @@ Minimal requirements for the test suite to pass:
 * no errors and warnings when GAP is loaded (checked manually)
 * `testpackagesload` should be able to load all packages in all 4 configurations (checked automatically)
 * most of the packages should be loadable in `testpackagesload` test (checked manually using the summary at the end of the test log file; requires action in case of regressions)
-* no critical regressions in package tests (checked manually)
+* no critical regressions in package tests in `testpackages` (checked manually)
 
 
 ## Is there anything else to be released?
