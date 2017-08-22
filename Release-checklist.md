@@ -113,5 +113,7 @@ Additionally:
 
 * Create a GitHub milestone for the next release (if not yet)
 
-* Increment version numbers in 
+* Increment version numbers in release wrapping scripts
+
+* Update alternative installers/distributions
   
