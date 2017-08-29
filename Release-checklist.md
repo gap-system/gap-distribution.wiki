@@ -74,7 +74,7 @@ Minimal requirements for the test suite to pass are the same as described above.
 
 ## Additional checks for Windows:
 
-For a major release, one should perform these checks for each of the batch files `gap.bat`, `gapcmd.bat` and `gaprxvt.bat`, and also check the version built without readline support and experimental 64-bit version. For a minor release, one could perform more thorough checks with `gap.bat` and just checks that the two other files also start GAP.
+For a major release, one should perform these checks for each of the batch files `gap.bat`, `gapcmd.bat` and `gaprxvt.bat`, and also check the version built without readline support and experimental 64-bit version. For a minor release, one could perform more thorough checks with `gap.bat` and just check that the two other files also start GAP.
 
 * All mentioned above features of the user interface which are not observable in batch computations
 * run `testinstall.g` (optionally `teststandard.g` as well)
@@ -100,6 +100,7 @@ Additionally:
 
 ## Prepare and test Windows installer
 
+* See instructions in https://github.com/gap-system/gap-distribution/tree/master/wininst
 
 # Publishing release
 
