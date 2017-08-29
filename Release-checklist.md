@@ -64,13 +64,13 @@ Minimal requirements for the test suite to pass are the same as described above.
 * Start GAP and try some features of the user interface which are not observable in batch computations:
   - `Tab` completion
   - scrolling command line history with arrow keys
-  - using colour prompt with `ColorPrompt(true);`
-  - check that the readline functionality works (e.g. entering multiline commands, using `Ctrl-_` for undoing);
+  - using colour prompt with `ColorPrompt(true)`
+  - check that the readline functionality works (e.g. entering multiline commands, using `Ctrl-_` for undoing)
   - using the help system with `?` and `??` commands
-  - using Browse package, e.g. for help selection or in `Browse(CharacterTable("M11"));`
-  - Using browser as a help viewer, e.g. with `SetHelpViewer("firefox")` on Linux and `SetHelpViewer("safari");` on Mac.
+  - using Browse package, e.g. for help selection or in `Browse(CharacterTable("M11"))`
+  - Using browser as a help viewer, e.g. with `SetHelpViewer("firefox")` on Linux and `SetHelpViewer("safari")` on Mac.
  
-* Try `LoadAllPackages();` and check that it does not go into a break loop (you may need to load GAP with `-r` option to avoid interfering with locally installed packages in your `.gap` directory).
+* Try `LoadAllPackages()` and check that it does not go into a break loop (you may need to load GAP with `-r` option to avoid interfering with locally installed packages in your `.gap` directory).
 
 ## Additional checks for Windows:
 
@@ -79,14 +79,14 @@ For a major release, one should perform these checks for each of the batch files
 * All mentioned above features of the user interface which are not observable in batch computations
 * run `testinstall.g` (optionally `teststandard.g` as well)
 * check that copying and pasting works
-* check WriteGapIniFile();
-* check user preferences (e.g. UseColorPrompt);
-* check GAPInfo.UserGapRoot;
-* is ARCH_IS_WINDOWS properly recognized?
-* does TmpNameAllArchs() produce a valid tmp file name?
-* does `DirectoryTemporary()' create a valid tmp directory? Is it deleted properly when GAP exits?
+* check that `WriteGapIniFile()` successfully writes `gap.ini` file
+* check that it is possible to set up user preferences in `gap.ini` file (e.g. `UseColorPrompt`)
+* check the value of `GAPInfo.UserGapRoot`
+* is Windows properly recognized, that is `ARCH_IS_WINDOWS();` must return `true`
+* does `TmpNameAllArchs()` produce a valid tmp file name?
+* does `DirectoryTemporary()' create a valid tmp directory? (On Windows, it might be not deleted properly when GAP exits, and should be cleaned up by other means)
 * Does `DirectoryHome()' and `DirectoryDesktop()' return the proper folders? (This has languages hard coded)
-* Does `Exec` work? (Uses cmd.exe to run external binaries)?
+* Does `Exec` work? For example, try `Exec("dir")`.
 * run memory-demanding test and check that the memory GAP occupies grows up to a reasonable size
 * test that the help system works '''twice''': with and without Browse package
   - with Pager
@@ -96,6 +96,7 @@ Additionally:
 * check that packages with compiled kernel modules work (Browse, cvec, edim, io, orb) 
 * check that text files are converted to have appropriate line endings;
 * test MathJax support in HTML manuals;
+
 
 ## Prepare and test Windows installer
 
