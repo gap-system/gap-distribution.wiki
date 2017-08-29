@@ -57,6 +57,12 @@ Minimal requirements for the test suite to pass are the same as described above.
 
 ## Download release candidate and install yourself
 
+* For Linux and macOS use `tar.bz2`, `tar.gz` or `zip` archives:
+
+  - For the minor release from https://gap-ci.cs.st-andrews.ac.uk/view/GAP-release/job/GAP-minor-release/ 
+ 
+  - For the major release from https://gap-ci.cs.st-andrews.ac.uk/view/GAP-release/job/GAP-major-release/
+
 * Install the core system and build packages with `bin/BuildPackages.sh`
 
 * Run some tests from the GAP test suite (at least call `make testinstall`, which does take much time).
@@ -73,6 +79,17 @@ Minimal requirements for the test suite to pass are the same as described above.
 * Try `LoadAllPackages()` and check that it does not go into a break loop (you may need to load GAP with `-r` option to avoid interfering with locally installed packages in your `.gap` directory).
 
 ## Additional checks for Windows:
+
+For Linux and macOS use `win.zip` archives.
+
+* For the minor release:
+  - 32-bit from https://gap-ci.cs.st-andrews.ac.uk/view/GAP-release/job/GAP-major-release-win-build/
+  - 32-bit without readline support from https://gap-ci.cs.st-andrews.ac.uk/view/GAP-release/job/GAP-minor-release-win-noreadline-build/
+  - 64-bit from https://gap-ci.cs.st-andrews.ac.uk/view/GAP-release/job/GAP-minor-release-win-build64/
+
+* For a major release:
+  - 32-bit from https://gap-ci.cs.st-andrews.ac.uk/view/GAP-release/job/GAP-major-release-win-build/
+  - other builds will be added soon
 
 For a major release, one should perform these checks for each of the batch files `gap.bat`, `gapcmd.bat` and `gaprxvt.bat`, and also check the version built without readline support and experimental 64-bit version. For a minor release, one could perform more thorough checks with `gap.bat` and just check that the two other files also start GAP.
 
