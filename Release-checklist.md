@@ -57,7 +57,7 @@ Minimal requirements for the test suite to pass are the same as described above.
 
 ## Download release candidate and install yourself
 
-* For Linux and macOS use `tar.bz2`, `tar.gz` or `zip` archives:
+* For Linux and macOS, use `tar.bz2`, `tar.gz` or `zip` archives:
 
   - For the minor release from https://gap-ci.cs.st-andrews.ac.uk/view/GAP-release/job/GAP-minor-release/ 
  
@@ -80,7 +80,7 @@ Minimal requirements for the test suite to pass are the same as described above.
 
 ## Additional checks for Windows:
 
-For Linux and macOS use `win.zip` archives.
+For Windows, use `win.zip` archives.
 
 * For the minor release:
   - 32-bit from https://gap-ci.cs.st-andrews.ac.uk/view/GAP-release/job/GAP-major-release-win-build/
@@ -121,7 +121,17 @@ Additionally:
 
 # Publishing release
 
+## Prepare all archives
+
+### Collect main distribution archives
+
+### Prepare package archives
+
 ## Publish archives
+
+### Publish main distribution archives
+
+### Package package archives
 
 ## Update the website
 
