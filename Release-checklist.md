@@ -133,6 +133,8 @@ Additionally:
 
 ### Package package archives
 
+### Publish manuals of GAP and packages
+
 ## Update the website
 
 ## Announce the release
@@ -150,4 +152,10 @@ Additionally:
 * Increment version numbers in release wrapping scripts
 
 * Update alternative installers/distributions
+
+  - Homebrew
+
+  - Docker
+
+  
   
