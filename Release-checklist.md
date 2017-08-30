@@ -154,7 +154,7 @@ To be able to publish all archives, up-to-date documentation and new version of 
 
 ### Publish main distribution archives
 
-Assuming you've copied all main distribution archives into some new directory (say, `~/distro`) in the pseudo-user's account on the host server, you can perform the following commands in that directory to move them to their final locations:
+Assuming you've copied all main distribution archives into some new directory (say, `~/distro`) in the pseudo-user's account on the host server, you can perform the following commands in that directory to move them to their final locations (adjust file names with release numbers and timestamps as needed):
 
 ```
 mv *.exe ../www.gap-system.org/pub/gap/gap48/exe/
@@ -172,7 +172,10 @@ Check that everything (locations, permissions etc.) look right with
 ls -la ../www.gap-system.org/pub/gap/gap48/*/gap4rXpY* 
 ```
 
-### Package package archives
+### Publish package archives
+
+
+
 
 ### Publish manuals of GAP and packages
 
@@ -180,21 +183,21 @@ ls -la ../www.gap-system.org/pub/gap/gap48/*/gap4rXpY*
 
 ## Announce the release
 
-* GAP Forum
+* In the [GAP Forum](http://mail.gap-system.org/mailman/listinfo/forum) (see an example [here](http://mail.gap-system.org/pipermail/forum/2017/005468.html)) 
 
-* Twitter
+* On @gap_system Twitter: https://twitter.com/gap_system
 
 ## Post-release actions
 
-* tag corresponding revision in the repository for the core GAP system
+* tag corresponding revision in appropriate release branch in the git repository for the core GAP system with the tag in the format `v4.X.Y`
 
-* Create a GitHub milestone for the next release (if not yet)
+* Create a new milestone for the next release (if not yet created) at https://github.com/gap-system/gap/milestones
 
-* Increment version numbers in release wrapping scripts
+* Increment version numbers in `setvarminor`, `setvarupdate` (and `setvarmajor`, if needed) files in https://github.com/gap-system/gap-distribution/tree/master/DistributionUpdate to specify version numbers for next minor/major releases (see an example in [this commit](https://github.com/gap-system/gap-distribution/commit/907c323a537857799ebda4743cd65587aecb12ac)).
 
-* Update alternative installers/distributions
+* Notify maintainers of alternative installers/distributions that they 
 
-  - Homebrew
+  - Homebrew: 
 
   - Docker
 
