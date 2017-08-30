@@ -174,9 +174,6 @@ ls -la ../www.gap-system.org/pub/gap/gap48/*/gap4rXpY*
 
 ### Publish package archives
 
-
-
-
 ### Publish manuals of GAP and packages
 
 ### Make updated website live
@@ -195,11 +192,11 @@ ls -la ../www.gap-system.org/pub/gap/gap48/*/gap4rXpY*
 
 * Increment version numbers in `setvarminor`, `setvarupdate` (and `setvarmajor`, if needed) files in https://github.com/gap-system/gap-distribution/tree/master/DistributionUpdate to specify version numbers for next minor/major releases (see an example in [this commit](https://github.com/gap-system/gap-distribution/commit/907c323a537857799ebda4743cd65587aecb12ac)).
 
-* Notify maintainers of alternative installers/distributions that they 
+* In case there are any entries in the [`dev/Updates` directory](https://github.com/gap-system/gap/tree/master/dev/Updates), they should be moved to to another folder named accordingly to the released version.
+
+* Maintainers of alternative installers/distributions may now update them:
 
   - Homebrew: https://github.com/Homebrew/homebrew-science/blob/master/gap.rb 
 
-  - Docker: https://hub.docker.com/u/gapsystem/
-
-  
-  
+  - Docker: https://hub.docker.com/u/gapsystem/  
+ 
