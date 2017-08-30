@@ -176,7 +176,7 @@ ls -la ../www.gap-system.org/pub/gap/gap48/*/gap4rXpY*
 
 ### Publish package archives
 
-* Publish merged package archives and "bootstrapping" archives (i.e. archives of GAP packages downloaded by `make bootstrap-pkg-minimal` and `make bootstrap-pkg-full`) at `www.gap-system.org/pub/gap/gap4pkgs/` (for GAP developers and for maintainers of alternative GAP distributions). 
+* **Publish merged package archives and "bootstrapping" archives** (i.e. archives of GAP packages downloaded by `make bootstrap-pkg-minimal` and `make bootstrap-pkg-full`) at `www.gap-system.org/pub/gap/gap4pkgs/` (for GAP developers and for maintainers of alternative GAP distributions). 
 
 Archives in this directory contain selections of all packages that were released with corresponding releases (marked with corresponding tags e.g. `v4.7.8`) and that would be released with the next minor/major release (marked with the name of the release branch, i.e. `stable-4.8` and `master`).
 
@@ -216,7 +216,20 @@ ln -s packages-required-stable-v4.8.X.tar.gz bootstrap-pkg-minimal.tar.gz
 ```
 Finally, check with `ls -la` that everything looks fine (consistent file sizes, permissions, symbolic links, etc.)
 
+* **Publish individual package archives**
+
 ### Publish manuals of GAP and packages
+
+* Main GAP manuals
+
+* GAP packages
+
+* For the GAP Docker container: on the host server, navigate to `www.gap-system.org/Manuals` and then call (adjusting version number as appropriate):
+```
+tar -cvzf gap4r8pX_manuals.tar.gz doc/
+mv gap4r8pX_manuals.tar.gz doc/
+```
+This archive will be available under `www.gap-system.org/Manuals/doc/gap4r8pX_manuals.tar.gz` and will be retrieved and placed into the GAP Docker container.
 
 ### Make updated website live
 
