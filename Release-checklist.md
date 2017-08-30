@@ -129,7 +129,7 @@ The following files should be collected:
 * full distributions in `tar.bz2`, `tar.gz` and `zip` archives for Linux and macOS
 * full distributions in `-win.zip`, `-noreadline-win.zip` and `-win64.zip` archives for Windows
 * GAP installer for Windows (`.exe` file)
-* core GAP system archive named in `gap4rXpY_nopackages.zip` format in the `www.gap-system.org/pub/gap/gap4core` directory
+* core GAP system archive named in `gap4rXpY_nopackages.zip` format in the `www.gap-system.org/pub/gap/gap4core` directory (for GAP developers and for maintainers of alternative GAP distributions)
 
 * `tar.bz2`, `tar.gz` and `zip` archives:
   - For the minor release from https://gap-ci.cs.st-andrews.ac.uk/view/GAP-release/job/GAP-minor-release/ 
@@ -145,6 +145,8 @@ The following files should be collected:
   - other builds will be added soon
 
 ### Prepare package archives
+
+
 
 ### Prepare website updates
 
@@ -174,6 +176,46 @@ ls -la ../www.gap-system.org/pub/gap/gap48/*/gap4rXpY*
 
 ### Publish package archives
 
+* Publish merged package archives and "bootstrapping" archives (i.e. archives of GAP packages downloaded by `make bootstrap-pkg-minimal` and `make bootstrap-pkg-full`) at `www.gap-system.org/pub/gap/gap4pkgs/` (for GAP developers and for maintainers of alternative GAP distributions). 
+
+Archives in this directory contain selections of all packages that were released with corresponding releases (marked with corresponding tags e.g. `v4.7.8`) and that would be released with the next minor/major release (marked with the name of the release branch, i.e. `stable-4.8` and `master`).
+
+For example, if the merged archive of GAP packages is `~/distro/packages-2017_03_23-22_46_UTC.tar.gz` in the pseudo-user's account on the host server, the following commands will update bootstrapping archives (adjust file names with release numbers and timestamps as needed).
+
+First, move the archive to the required directory and rename it accordingly to the version number of the GAP release to which it belongs:
+```
+mv packages-2017_03_23-22_46_UTC.tar.gz ../www.gap-system.org/pub/gap/gap4pkgs/packages-v4.8.X.tar.gz
+```
+Now change to that directory and copy it to archives used with tips of the stable and master branches
+```
+cd ../www.gap-system.org/pub/gap/gap4pkgs/
+cp packages-v4.8.X.tar.gz packages-master.tar.gz
+cp packages-v4.8.X.tar.gz packages-stable-4.8.tar.gz
+```
+Here we assume that there are no disruptive changes and the latest versions of released packages can be used with tips of the stable and master branches. If this will not be the case, we may need to prepare different versions of `packages-master.tar.gz` and `packages-stable-4.8.tar.gz` archives.
+
+Finally, update the symbolic link for `bootstrap-pkg-full.tar.gz`:
+```
+rm bootstrap-pkg-full.tar.gz 
+ln -s packages-v4.8.X.tar.gz bootstrap-pkg-full.tar.gz
+```
+
+You may also need to update the archive of the required packages. It currently contains only GAPDoc package. If there was no new release of GAPDoc, it is sufficient to duplicate the archive, incrementing the version number:
+```
+cp packages-required-stable-v4.8.N.tar.gz packages-required-stable-v4.8.N+1.tar.gz 
+```
+Otherwise, you need to produce new `packages-required-stable-v4.8.X.tar.gz` (as long as we have only one required package, just renaming the GAPDoc package archive suffices). Then call:
+```
+cp packages-required-stable-v4.8.X.tar.gz packages-required-stable-4.8.tar.gz
+cp packages-required-stable-4.8.tar.gz packages-required-master.tar.gz
+```
+and then update the symbolic link
+```
+rm bootstrap-pkg-minimal.tar.gz 
+ln -s packages-required-stable-v4.8.X.tar.gz bootstrap-pkg-minimal.tar.gz
+```
+Finally, check with `ls -la` that everything looks fine (consistent file sizes, permissions, symbolic links, etc.)
+
 ### Publish manuals of GAP and packages
 
 ### Make updated website live
@@ -192,7 +234,7 @@ ls -la ../www.gap-system.org/pub/gap/gap48/*/gap4rXpY*
 
 * Increment version numbers in `setvarminor`, `setvarupdate` (and `setvarmajor`, if needed) files in https://github.com/gap-system/gap-distribution/tree/master/DistributionUpdate to specify version numbers for next minor/major releases (see an example in [this commit](https://github.com/gap-system/gap-distribution/commit/907c323a537857799ebda4743cd65587aecb12ac)).
 
-* In case there are any entries in the [`dev/Updates` directory](https://github.com/gap-system/gap/tree/master/dev/Updates), they should be moved to to another folder named accordingly to the released version.
+* In case there are any entries in the [`dev/Updates` directory](https://github.com/gap-system/gap/tree/master/dev/Updates) in the relevant release branch, they should be moved to to another folder named accordingly to the released version.
 
 * Maintainers of alternative installers/distributions may now update them:
 
