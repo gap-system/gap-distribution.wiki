@@ -185,7 +185,7 @@ ls -la ../www.gap-system.org/pub/gap/gap48/*/gap4rXpY*
 
 * In the [GAP Forum](http://mail.gap-system.org/mailman/listinfo/forum) (see an example [here](http://mail.gap-system.org/pipermail/forum/2017/005468.html)) 
 
-* On @gap_system Twitter: https://twitter.com/gap_system
+* On Twitter as [@gap_system](https://twitter.com/gap_system)
 
 ## Post-release actions
 
@@ -197,9 +197,9 @@ ls -la ../www.gap-system.org/pub/gap/gap48/*/gap4rXpY*
 
 * Notify maintainers of alternative installers/distributions that they 
 
-  - Homebrew: 
+  - Homebrew: https://github.com/Homebrew/homebrew-science/blob/master/gap.rb 
 
-  - Docker
+  - Docker: https://hub.docker.com/u/gapsystem/
 
   
   
