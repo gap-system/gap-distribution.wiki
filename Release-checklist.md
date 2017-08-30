@@ -121,21 +121,62 @@ Additionally:
 
 # Publishing release
 
-## Prepare all archives
+## Prepare all data
 
 ### Collect main distribution archives
 
+The following files should be collected:
+* full distributions in `tar.bz2`, `tar.gz` and `zip` archives for Linux and macOS
+* full distributions in `-win.zip`, `-noreadline-win.zip` and `-win64.zip` archives for Windows
+* GAP installer for Windows (`.exe` file)
+* core GAP system archive named in `gap4rXpY_nopackages.zip` format in the `www.gap-system.org/pub/gap/gap4core` directory
+
+* `tar.bz2`, `tar.gz` and `zip` archives:
+  - For the minor release from https://gap-ci.cs.st-andrews.ac.uk/view/GAP-release/job/GAP-minor-release/ 
+  - For the major release from https://gap-ci.cs.st-andrews.ac.uk/view/GAP-release/job/GAP-major-release/
+
+*  `-win.zip` archives for a minor release:
+  - 32-bit from https://gap-ci.cs.st-andrews.ac.uk/view/GAP-release/job/GAP-major-release-win-build/
+  - 32-bit without readline support from https://gap-ci.cs.st-andrews.ac.uk/view/GAP-release/job/GAP-minor-release-win-noreadline-build/
+  - 64-bit from https://gap-ci.cs.st-andrews.ac.uk/view/GAP-release/job/GAP-minor-release-win-build64/
+
+*  `-win.zip` archives for a major release:
+  - 32-bit from https://gap-ci.cs.st-andrews.ac.uk/view/GAP-release/job/GAP-major-release-win-build/
+  - other builds will be added soon
+
 ### Prepare package archives
 
-## Publish archives
+### Prepare website updates
+
+## Publish all data
+
+To be able to publish all archives, up-to-date documentation and new version of the website, you need to know how to access the host server.
 
 ### Publish main distribution archives
+
+Assuming you've copied all main distribution archives into some new directory (say, `~/distro`) in the pseudo-user's account on the host server, you can perform the following commands in that directory to move them to their final locations:
+
+```
+mv *.exe ../www.gap-system.org/pub/gap/gap48/exe/
+mv *.tar.bz2 ../www.gap-system.org/pub/gap/gap48/tar.bz2/
+mv *.tar.gz ../www.gap-system.org/pub/gap/gap48/tar.gz/
+mv *-win.zip ../www.gap-system.org/pub/gap/gap48/win.zip/
+mv *-win64.zip ../www.gap-system.org/pub/gap/gap48/win.zip/
+mv gap4rXpY_coreTIMESTAMP.zip gap4rXpY_nopackages.zip
+mv gap4rXpY_nopackages.zip ../www.gap-system.org/pub/gap/gap4core/
+mv *.zip ../www.gap-system.org/pub/gap/gap48/zip/
+```
+
+Check that everything (locations, permissions etc.) look right with
+```
+ls -la ../www.gap-system.org/pub/gap/gap48/*/gap4rXpY* 
+```
 
 ### Package package archives
 
 ### Publish manuals of GAP and packages
 
-## Update the website
+### Make updated website live
 
 ## Announce the release
 
