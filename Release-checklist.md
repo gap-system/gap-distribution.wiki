@@ -234,9 +234,9 @@ Finally, check with `ls -la` that everything looks fine (consistent file sizes, 
 
 ### Publish manuals of GAP and packages
 
-* Main GAP manuals
+* The `doc` Main GAP manuals should be copied to `www.gap-system.org/Manuals/doc` (so that the links will have the form http://www.gap-system.org/Manuals/doc/ref/chap0.html etc.)
 
-* GAP packages
+* Package manuals should be copied to  `www.gap-system.org/Manuals/pkg/...` (so that the links will have the form http://www.gap-system.org/Manuals/pkg/GAPDoc-1.6/doc/chap0.html etc.)
 
 * For the GAP Docker container: on the host server, navigate to `www.gap-system.org/Manuals` and then call (adjusting version number as appropriate):
 ```
@@ -246,6 +246,14 @@ mv gap4r8pX_manuals.tar.gz doc/
 This archive will be available under `www.gap-system.org/Manuals/doc/gap4r8pX_manuals.tar.gz` and will be retrieved and placed into the GAP Docker container.
 
 ### Make updated website live
+
+* Login into the host server, change to the directory `www.gap-system.org` which contains the clone 
+of the [GAP website repository](https://github.com/gap-system/GapWWW) and run
+```
+git pull
+../Mixer/mixer.py -f
+```
+to regenerate updated pages.
 
 ## Announce the release
 
